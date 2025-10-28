@@ -16,6 +16,7 @@ public class TrademarkTab implements TabCompleter {
         if(args.length == 1){
             completions.add("add");
             completions.add("remove");
+            completions.add("public");
             if(sender.hasPermission("trademarker.watermark")) completions.add("watermark");
             poscompl.addAll(completions);
             poscompl.removeIf(s -> !s.startsWith(args[0]));

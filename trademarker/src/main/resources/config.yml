@@ -10,3 +10,5 @@ lang:
   watermark_added: "&aWatermark added."
   no_perms: "&cYou don't have permission to use this command."
   trademark_format: "&cBy %player%"
+  made_public: "&aThe map has been made public domain."
+  public_format: "&2Made public by %player%"
