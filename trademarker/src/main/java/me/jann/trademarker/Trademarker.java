@@ -14,6 +14,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import javax.naming.Name;
 import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -21,6 +22,7 @@ import java.util.regex.Pattern;
 public final class Trademarker extends JavaPlugin implements Listener {
 
     public static final NamespacedKey TRADEMARK_OWNER_KEY = new NamespacedKey("tradermarker","owner");
+    public static final NamespacedKey TRADEMARK_PUBLIC_KEY = new NamespacedKey("tradermarker", "public");
     private static final Pattern pattern = Pattern.compile("#[a-fA-F0-9]{6}");
     public static String colorCode(String message) {
         Matcher matcher = pattern.matcher(message);
@@ -45,8 +47,14 @@ public final class Trademarker extends JavaPlugin implements Listener {
         return player.getUniqueId() == owner.getUniqueId();
     }
 
+    public static boolean isMapPublic(ItemStack map){
+        ItemMeta meta = map.getItemMeta();
+        return meta.getPersistentDataContainer().has(TRADEMARK_PUBLIC_KEY, PersistentDataType.STRING);
+    }
+
     public static boolean canCopyMap(Player player, ItemStack map){
         if (isMapOwner(player, map)) return true;
+        if (isMapPublic(map)) return true;
         if (player.hasPermission("trademarker.bypass")) return true;
         return false;
     }
@@ -81,6 +89,8 @@ public final class Trademarker extends JavaPlugin implements Listener {
         getConfig().addDefault("lang.watermark_no_trademark","&cThis map hasn't been trademarked.");
         getConfig().addDefault("lang.no_perms","&cYou don't have permission to use this command.");
         getConfig().addDefault("lang.trademark_format","&cBy %player%");
+        getConfig().addDefault("lang.made_public", "&aThe map has been made public domain.");
+        getConfig().addDefault("public_format", "&2Made public by %player%");
         getConfig().options().copyDefaults(true);
         saveConfig();
         reloadConfig();

@@ -66,6 +66,7 @@ public class TrademarkCommand implements CommandExecutor {
 
                 //metadata
                 meta.getPersistentDataContainer().remove(TRADEMARK_OWNER_KEY);
+                if (isMapPublic(item)) meta.getPersistentDataContainer().remove(TRADEMARK_PUBLIC_KEY);
 
                 item.setItemMeta(meta);
 
@@ -95,6 +96,29 @@ public class TrademarkCommand implements CommandExecutor {
                 item.setItemMeta(meta);
 
                 player.sendMessage(Trademarker.colorCode(main.getConfig().getString("lang.trademark_added")));
+                break;
+            case "public":
+                if (isTrademarkedMap(item)) {
+                    player.sendMessage(Trademarker.colorCode(main.getConfig().getString("lang.cant_trademark")));
+                    break;
+                }
+
+                //lore
+                lore = new ArrayList<>();
+                trademark = main.getConfig().getString("lang.public_format");
+                trademark = trademark.replace("%player%",player.getName());
+                trademark = Trademarker.colorCode(trademark);
+                lore.add(trademark);
+                meta.setLore(lore);
+
+                //metadata
+                uuid = player.getUniqueId().toString();
+                meta.getPersistentDataContainer().set(TRADEMARK_OWNER_KEY, PersistentDataType.STRING, uuid);
+                meta.getPersistentDataContainer().set(TRADEMARK_PUBLIC_KEY, PersistentDataType.STRING, "true");
+
+                item.setItemMeta(meta);
+
+                player.sendMessage(Trademarker.colorCode(main.getConfig().getString("lang.made_public")));
                 break;
             case "watermark":
                 if(!player.hasPermission("trademarker.watermark")){

@@ -1,7 +1,7 @@
 name: Trademarker
-version: 1.4
+version: 1.5
 main: me.jann.trademarker.Trademarker
-api-version: '1.20'
+api-version: '1.21'
 commands:
   trademark:
     description: Trademark maps
